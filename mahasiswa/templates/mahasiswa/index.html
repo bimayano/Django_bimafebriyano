@@ -1,0 +1,12 @@
+<td>
+    <a href="{% url 'mahasiswa:edit_mahasiswa' mhs.id %}" 
+       class="btn btn-warning btn-sm">
+        <i class="fas fa-edit"></i> Edit
+    </a>
+
+    <a href="{% url 'mahasiswa:delete_mahasiswa' mhs.id %}" 
+       class="btn btn-danger btn-sm"
+       onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?');">
+        <i class="fas fa-trash"></i> Delete
+    </a>
+</td>
