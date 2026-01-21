@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Sistem Informasi Akademik</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .dashboard-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            color: white;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+        }
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-5">
+        <div class="logout-btn">
+            <a href="{% url 'logout' %}" class="btn btn-light">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+
+        <div class="dashboard-header text-center">
+            <h1 class="display-4 mb-3">
+                <i class="fas fa-university me-3"></i>
+                Sistem Informasi Akademik
+            </h1>
+            <p class="lead">Selamat datang, {{ user.username }}!</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="card-icon text-primary">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h5 class="card-title">Input Mahasiswa</h5>
+                        <p class="card-text text-muted">Kelola data mahasiswa dengan mudah</p>
+                        <a href="{% url 'mahasiswa:input_mahasiswa' %}" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Masukkan Data
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="card-icon text-success">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h5 class="card-title">Input Dosen</h5>
+                        <p class="card-text text-muted">Kelola data dosen pengajar</p>
+                        <a href="{% url 'mahasiswa:input_dosen' %}" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Masukkan Data
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="card-icon text-info">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h5 class="card-title">Input Mata Kuliah</h5>
+                        <p class="card-text text-muted">Kelola mata kuliah dan jadwal</p>
+                        <a href="{% url 'mahasiswa:input_matakuliah' %}" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Masukkan Data
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="card-icon text-warning">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h5 class="card-title">Grafik Statistik</h5>
+                        <p class="card-text text-muted">Lihat distribusi pengambilan mata kuliah</p>
+                        <a href="{% url 'mahasiswa:grafik' %}" class="btn btn-primary">
+                            <i class="fas fa-chart-line me-2"></i>Lihat Grafik
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-warning">
+                        <div class="card-icon text-warning">
+                            <i class="fas fa-list"></i>
+                        </div>
+                        <h5 class="card-title">Rekap Pengambilan</h5>
+                        <p class="card-text text-muted">Lihat mata kuliah yang diambil setiap mahasiswa</p>
+                        <a href="{% url 'mahasiswa:rekap_pengambilan' %}" class="btn btn-primary">
+                            <i class="fas fa-list me-2"></i>Lihat Rekap
+                        </a>
+                    </div>
+                </div>
+            </div>        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
